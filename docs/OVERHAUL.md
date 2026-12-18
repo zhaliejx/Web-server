@@ -28,7 +28,9 @@ preserves those product capabilities rather than replacing them with a mock UI.
 | `src/app/globals.css` | Reduced hover lift/shadow intensity | Less repaint/compositing work |
 | `src/components/ajest/SourceSettings.tsx` | Rebuilt settings as a compact five-tab panel (Appearance, Anime, Manga, Drama, About), with Lucide React icons and reusable provider toggles | Cleaner navigation, less scrolling and consistent SVG iconography |
 | `src/components/ajest/Row.tsx` | Home content rails use `content-visibility: auto` with intrinsic size | Defers offscreen rail rendering where supported |
-| `src/components/ajest/AnimeCard.tsx`, `src/components/ajest/MangaCard.tsx` | Poster images decode asynchronously while retaining lazy loading | Reduces image decode work on the main rendering path |\n| `src/components/ajest/AjestApp.tsx` | Anime, manga and drama views are loaded as independent dynamic chunks | Avoids downloading every medium's screen code on first visit |\n| `src/lib/ajest/drama-card.ts` | Extracted shared drama-to-player-card mapping | Keeps the lightweight mapping outside the lazy-loaded drama home module |
+| `src/components/ajest/AnimeCard.tsx`, `src/components/ajest/MangaCard.tsx` | Poster images decode asynchronously while retaining lazy loading | Reduces image decode work on the main rendering path |
+| `src/components/ajest/AjestApp.tsx` | Anime, manga and drama views are loaded as independent dynamic chunks | Avoids downloading every medium's screen code on first visit |
+| `src/lib/ajest/drama-card.ts` | Extracted shared drama-to-player-card mapping | Keeps the lightweight mapping outside the lazy-loaded drama home module |
 
 ## Design direction
 
