@@ -67,7 +67,7 @@ function NetflixCatalogCard({
   resolving: boolean;
   onActivate: () => void;
 }) {
-  const hit = isUsableHit(entry);
+  const hit = isUsableHit(entry) ? entry : undefined;
   const dead = isLiveFail(entry);
   return (
     <button
@@ -277,30 +277,27 @@ export function NetflixCatalogView({ onOpen }: Props) {
     setResolving((r) => ({ ...r, [seed.title]: true }));
     resolveNetflixTitle(seed.title, seed.year)
       .then((res) => {
-        let resolved: ResHit | null = null;
-        setResolutions((prev) => {
-          const upd = { ...prev };
-          if (res.ok && res.item) {
-            upd[seed.title] = {
+        const resolved: ResHit | null = res.ok && res.item
+          ? {
               slug: res.item.slug,
               title: res.item.title,
               cover: res.item.cover,
               year: res.item.year,
               status: res.item.status,
               country: res.item.country,
-            };
-            resolved = upd[seed.title] as ResHit;
-          } else {
-            upd[seed.title] = { failed: 1, at: Date.now() };
-          }
+            }
+          : null;
+        setResolutions((prev) => {
+          const upd = {
+            ...prev,
+            [seed.title]: resolved || { failed: 1 as const, at: Date.now() },
+          };
           saveCache(upd);
           return upd;
         });
         // The user tapped this card to WATCH it — open the detail as soon as
         // the match lands (queue-resolved cards just fill in their cover).
-        if (resolved) {
-          onOpen({ ...resolved, source: 'dramacool' });
-        }
+        if (resolved) onOpen({ ...resolved, source: 'dramacool' });
       })
       .catch(() => undefined)
       .finally(() => {
