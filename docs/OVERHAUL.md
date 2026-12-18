@@ -26,7 +26,7 @@ preserves those product capabilities rather than replacing them with a mock UI.
 | `src/lib/ajest/themes.ts` | Added Ice, Teal, Indigo, Sakura, Forest and Neon accents | More appearance choices |
 | `src/app/globals.css` | Added matching accent tokens and reduced-motion safeguards | Consistent themes and accessibility |
 | `src/app/globals.css` | Reduced hover lift/shadow intensity | Less repaint/compositing work |
-| `src/components/ajest/SourceSettings.tsx` | Settings close/check icons now use Lucide React | Consistent Lucide SVG icon system |
+| `src/components/ajest/SourceSettings.tsx` | Rebuilt settings as a compact five-tab panel (Appearance, Anime, Manga, Drama, About), with Lucide React icons and reusable provider toggles | Cleaner navigation, less scrolling and consistent SVG iconography |
 | `src/components/ajest/Row.tsx` | Home content rails use `content-visibility: auto` with intrinsic size | Defers offscreen rail rendering where supported |
 
 ## Design direction
