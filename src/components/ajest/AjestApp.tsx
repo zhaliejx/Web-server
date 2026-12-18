@@ -5,27 +5,15 @@ import dynamic from 'next/dynamic';
 import type { AnimeCard as AnimeCardType, MangaChapter, MangaItem, DramaItem } from '@/lib/ajest/types';
 import { fetchCatalog, fetchDramaDetail, fetchSchedule } from '@/lib/ajest/client';
 import { applyLiteMode } from '@/lib/ajest/lite';
-import { MangaHome } from './MangaHome';
-import { MangaDetail } from './MangaDetail';
-import { MangaSearchView } from './MangaSearchView';
-import { MangaLibrary } from './MangaLibrary';
-import { DramaHome, dramaAsCard } from './DramaHome';
-import { DramaDetail } from './DramaDetail';
-import { DramaSearchView } from './DramaSearchView';
-import { DramaExploreView, type DramaExplorePreset } from './DramaExploreView';
-import { NetflixCatalogView } from './NetflixCatalogView';
-import { DramaHistoryView } from './DramaHistoryView';
+import type { DramaExplorePreset } from './DramaExploreView';
+import type { BrowsePreset } from './BrowseView';
+import { dramaAsCard } from '@/lib/ajest/drama-card';
 import { useDramaHistory } from '@/lib/ajest/dramastore';
 import { purgeExpiredSearches } from '@/lib/ajest/recent';
 import { IconBook, IconTv, IconBell } from './icons';
 import { HeroCarousel } from './HeroCarousel';
 import { Row, ContinueRow } from './Row';
-import { DetailView } from './DetailView';
-import { ScheduleView } from './ScheduleView';
-import { LibraryView } from './LibraryView';
-import { SearchView } from './SearchView';
 import { AppControls } from './AppControls';
-import { BrowseView, type BrowsePreset } from './BrowseView';
 import {
   AjestMark,
   IconHome,
@@ -54,6 +42,26 @@ const MangaReader = dynamic(() => import('./MangaReader').then((m) => m.MangaRea
   ssr: false,
   loading: () => <div className="fixed inset-0 z-50 bg-black" aria-hidden />,
 });
+
+// Route-level views are split into independent chunks. The first visit only
+// downloads the selected medium/view instead of shipping anime, manga and
+// drama screens in the initial application bundle.
+const viewLoading = () => <div className="min-h-[38vh]" aria-hidden />;
+const MangaHome = dynamic(() => import('./MangaHome').then((m) => m.MangaHome), { ssr: false, loading: viewLoading });
+const MangaDetail = dynamic(() => import('./MangaDetail').then((m) => m.MangaDetail), { ssr: false, loading: viewLoading });
+const MangaSearchView = dynamic(() => import('./MangaSearchView').then((m) => m.MangaSearchView), { ssr: false, loading: viewLoading });
+const MangaLibrary = dynamic(() => import('./MangaLibrary').then((m) => m.MangaLibrary), { ssr: false, loading: viewLoading });
+const DramaHome = dynamic(() => import('./DramaHome').then((m) => m.DramaHome), { ssr: false, loading: viewLoading });
+const DramaDetail = dynamic(() => import('./DramaDetail').then((m) => m.DramaDetail), { ssr: false, loading: viewLoading });
+const DramaSearchView = dynamic(() => import('./DramaSearchView').then((m) => m.DramaSearchView), { ssr: false, loading: viewLoading });
+const DramaExploreView = dynamic(() => import('./DramaExploreView').then((m) => m.DramaExploreView), { ssr: false, loading: viewLoading });
+const NetflixCatalogView = dynamic(() => import('./NetflixCatalogView').then((m) => m.NetflixCatalogView), { ssr: false, loading: viewLoading });
+const DramaHistoryView = dynamic(() => import('./DramaHistoryView').then((m) => m.DramaHistoryView), { ssr: false, loading: viewLoading });
+const DetailView = dynamic(() => import('./DetailView').then((m) => m.DetailView), { ssr: false, loading: viewLoading });
+const ScheduleView = dynamic(() => import('./ScheduleView').then((m) => m.ScheduleView), { ssr: false, loading: viewLoading });
+const LibraryView = dynamic(() => import('./LibraryView').then((m) => m.LibraryView), { ssr: false, loading: viewLoading });
+const SearchView = dynamic(() => import('./SearchView').then((m) => m.SearchView), { ssr: false, loading: viewLoading });
+const BrowseView = dynamic(() => import('./BrowseView').then((m) => m.BrowseView), { ssr: false, loading: viewLoading });
 
 type Medium = 'anime' | 'manga' | 'drama';
 
