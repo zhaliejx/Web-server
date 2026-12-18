@@ -70,7 +70,7 @@ checks pass.
 
 ## Required next validation
 
-- Run `npm ci`, `npx prisma generate`, `npm run lint` and `npm run build`.
+- Run `npm ci`, `npx prisma generate`, `npx tsc --noEmit`, `npm run lint` and `npm run build`.
 - Test anime catalog/search and provider failover.
 - Test HLS playback, seeking/range requests, next episode and resume history.
 - Test MangaDex chapters, MangaFire embed and offline reader behavior.
