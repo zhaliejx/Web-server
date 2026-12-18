@@ -33,6 +33,7 @@ preserves those product capabilities rather than replacing them with a mock UI.
 | `src/lib/ajest/drama-card.ts` | Extracted shared drama-to-player-card mapping | Keeps the lightweight mapping outside the lazy-loaded drama home module |
 | `src/components/ajest/NetflixCatalogView.tsx` | Corrected resolved-entry type narrowing and moved the resolved object outside the React state updater | Fixes TypeScript errors and avoids relying on a state-updater side effect |
 | `src/lib/ajest/upstream.ts` | Added an explicit guard for the optional Viki match URL | Fixes strict TypeScript nullability checking |
+| `next.config.ts` | Removed `typescript.ignoreBuildErrors` | Production builds can no longer silently ship TypeScript errors |
 
 ## Design direction
 
