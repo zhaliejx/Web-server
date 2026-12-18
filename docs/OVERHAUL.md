@@ -31,6 +31,8 @@ preserves those product capabilities rather than replacing them with a mock UI.
 | `src/components/ajest/AnimeCard.tsx`, `src/components/ajest/MangaCard.tsx` | Poster images decode asynchronously while retaining lazy loading | Reduces image decode work on the main rendering path |
 | `src/components/ajest/AjestApp.tsx` | Anime, manga and drama views are loaded as independent dynamic chunks | Avoids downloading every medium's screen code on first visit |
 | `src/lib/ajest/drama-card.ts` | Extracted shared drama-to-player-card mapping | Keeps the lightweight mapping outside the lazy-loaded drama home module |
+| `src/components/ajest/NetflixCatalogView.tsx` | Corrected resolved-entry type narrowing and moved the resolved object outside the React state updater | Fixes TypeScript errors and avoids relying on a state-updater side effect |
+| `src/lib/ajest/upstream.ts` | Added an explicit guard for the optional Viki match URL | Fixes strict TypeScript nullability checking |
 
 ## Design direction
 
