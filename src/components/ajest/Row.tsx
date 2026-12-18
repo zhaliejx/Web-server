@@ -53,7 +53,7 @@ export function Row({ title, items, onOpen, badge, icon, subtitle, onSeeAll, new
   if (!items.length) return null;
 
   return (
-    <section className="aj-rise group/row relative" aria-label={title}>
+    <section className="aj-rise aj-content-section group/row relative" aria-label={title}>
       <div className="mb-3 flex items-end justify-between px-4 md:px-8">
         <div className="flex items-center gap-2.5">
           {icon && <span className="text-[var(--aj-acc)]">{icon}</span>}
