@@ -1,4 +1,4 @@
-import type { AnimeCard as AnimeCardType, DramaItem } from './types';
+import type { AnimeCard as AnimeCardType, DramaItem } from '@/lib/ajest/types';
 
 /** Convert a drama catalogue entry to the shared player/history card shape. */
 export function dramaAsCard(drama: DramaItem): AnimeCardType {
