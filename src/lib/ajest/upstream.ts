@@ -710,7 +710,9 @@ export function vikiTitleSearch(title: string, timeoutMs = 7000): Promise<VikiMa
         }
       }
       if (!best) return null;
-      return { title: best.row.tt || best.row.tf || q, url: `https://www.viki.com${best.row.u.w}` };
+      const matchedPath = best.row.u?.w;
+      if (!matchedPath) return null;
+      return { title: best.row.tt || best.row.tf || q, url: `https://www.viki.com${matchedPath}` };
     } catch {
       return null;
     } finally {
