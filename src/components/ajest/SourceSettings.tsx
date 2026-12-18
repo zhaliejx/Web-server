@@ -9,7 +9,7 @@
 import { useEffect, useRef } from 'react';
 import { PROVIDER_ORDER, PROVIDERS, MANGA_SOURCE_ORDER, MANGA_SOURCES, DRAMA_SOURCE_ORDER, DRAMA_SOURCES, useSourcePrefs, useMangaSourcePrefs, useDramaSourcePrefs } from '@/lib/ajest/prefs';
 import { THEMES, useTheme } from '@/lib/ajest/themes';
-import { IconClose, IconCheck } from './icons';
+import { X, Check } from 'lucide-react';
 
 const CREDITS: { name: string; role: string }[] = [
   { name: 'AniList', role: 'Catalog, titles & artwork' },
@@ -80,7 +80,7 @@ export function SourceSettings({ open, onClose }: { open: boolean; onClose: () =
             aria-label="Close settings"
             className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white/60 transition hover:bg-white/[0.12] hover:text-white"
           >
-            <IconClose size={14} />
+            <X size={16} strokeWidth={1.8} />
           </button>
         </div>
 
@@ -104,7 +104,7 @@ export function SourceSettings({ open, onClose }: { open: boolean; onClose: () =
                     className="relative flex h-8 w-8 items-center justify-center rounded-full shadow-lg"
                     style={{ background: `linear-gradient(135deg, ${t.acc}, color-mix(in srgb, ${t.acc} 62%, #000))` }}
                   >
-                    {active && <IconCheck size={13} className="text-white drop-shadow" strokeWidth={3} />}
+                    {active && <Check size={14} className="text-white drop-shadow" strokeWidth={2.5} />}
                   </span>
                   <span className={`text-[10.5px] font-semibold ${active ? 'text-white' : 'text-white/45'}`}>
                     {t.name}
