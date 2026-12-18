@@ -34,6 +34,9 @@ preserves those product capabilities rather than replacing them with a mock UI.
 | `src/components/ajest/NetflixCatalogView.tsx` | Corrected resolved-entry type narrowing and moved the resolved object outside the React state updater | Fixes TypeScript errors and avoids relying on a state-updater side effect |
 | `src/lib/ajest/upstream.ts` | Added an explicit guard for the optional Viki match URL | Fixes strict TypeScript nullability checking |
 | `next.config.ts` | Removed `typescript.ignoreBuildErrors` | Production builds can no longer silently ship TypeScript errors |
+| `src/components/ajest/DetailView.tsx`, `src/components/ajest/ScheduleView.tsx` | Deferred initial async loading state changes and stabilized the schedule refresh callback | Satisfies React effect rules and avoids cascading render updates |
+| `src/components/ui/carousel.tsx` | Defers initial Embla state synchronization until the next animation frame and removes both event listeners on cleanup | Avoids synchronous effect state updates and prevents listener leakage |
+| `src/hooks/use-mobile.ts` | Replaced mount-time state mutation with `useSyncExternalStore` over `matchMedia` | Keeps hydration stable and removes an unnecessary render |
 
 ## Design direction
 
