@@ -12,7 +12,7 @@ async function fetchT(url: string, timeoutMs = 20000): Promise<Response> {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    return await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+    return await fetch(url, { cache: 'default', signal: ctrl.signal });
   } finally {
     clearTimeout(t);
   }
