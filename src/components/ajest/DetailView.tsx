@@ -44,19 +44,25 @@ export function DetailView({ anime, onBack, onPlay, onOpen }: Props) {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setError(null);
-    setData(null);
-    fetchDetail(anime.id, anime.title)
-      .then((d) => {
-        if (cancelled) return;
-        if (d.ok) setData(d);
-        else setError(d.error || 'Could not load details');
-      })
-      .catch((e) => !cancelled && setError(e instanceof Error ? e.message : 'Network error'))
-      .finally(() => !cancelled && setLoading(false));
+    // Defer the reset until after the current commit to avoid a synchronous
+    // state update inside the effect while switching between detail records.
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      setLoading(true);
+      setError(null);
+      setData(null);
+      fetchDetail(anime.id, anime.title)
+        .then((d) => {
+          if (cancelled) return;
+          if (d.ok) setData(d);
+          else setError(d.error || 'Could not load details');
+        })
+        .catch((e) => !cancelled && setError(e instanceof Error ? e.message : 'Network error'))
+        .finally(() => !cancelled && setLoading(false));
+    }, 0);
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
   }, [anime.id, anime.title]);
 
