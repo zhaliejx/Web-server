@@ -18,7 +18,7 @@ preserves those product capabilities rather than replacing them with a mock UI.
 
 | File | Change | Reason |
 | --- | --- | --- |
-| `package.json` | Version `0.2.1` → `0.3.0` | Distinguishable overhaul release |
+| `package.json`, `package-lock.json` | Version `0.2.1` → `0.3.0` in manifest and lockfile | Distinguishable, lockfile-consistent overhaul release |
 | `src/lib/ajest/client.ts` | Client fetches now respect normal HTTP cache policy instead of forcing `no-store` globally | Allows response cache headers to work |
 | `src/lib/ajest/upstream.ts` | Bounded in-memory cache (300 entries), LRU-style eviction, and in-flight request deduplication retained | Prevents unbounded growth from arbitrary search keys |
 | `src/app/api/anime/catalog/route.ts` | Public browser/CDN cache headers with stale-while-revalidate | Reuses catalog results |
