@@ -80,19 +80,32 @@ export async function fetchJson<T = unknown>(
   }
 }
 
-// ── Tiny in-memory TTL cache (reduces upstream rate-limit pressure) ─────────
+// ── Bounded in-memory TTL cache (single-flight + LRU eviction) ──────────────
+// Search keys are user-controlled, so an unbounded Map can grow indefinitely.
+// Keep the hottest 300 entries; cache hits refresh insertion order.
+const MAX_MEM_CACHE_ENTRIES = 300;
 const memCache = new Map<string, { at: number; data: unknown }>();
 const memInflight = new Map<string, Promise<unknown>>();
 
 export async function cached<T>(key: string, ttlMs: number, fn: () => Promise<T>): Promise<T> {
-  const hit = memCache.get(key);
   const now = Date.now();
-  if (hit && now - hit.at < ttlMs) return hit.data as T;
+  const hit = memCache.get(key);
+  if (hit && now - hit.at < ttlMs) {
+    memCache.delete(key);
+    memCache.set(key, hit);
+    return hit.data as T;
+  }
+  if (hit) memCache.delete(key);
+
   const inflight = memInflight.get(key);
   if (inflight) return inflight as Promise<T>;
   const p = (async () => {
     try {
       const data = await fn();
+      if (memCache.size >= MAX_MEM_CACHE_ENTRIES) {
+        const oldest = memCache.keys().next().value;
+        if (oldest !== undefined) memCache.delete(oldest);
+      }
       memCache.set(key, { at: Date.now(), data });
       return data;
     } finally {
@@ -697,7 +710,9 @@ export function vikiTitleSearch(title: string, timeoutMs = 7000): Promise<VikiMa
         }
       }
       if (!best) return null;
-      return { title: best.row.tt || best.row.tf || q, url: `https://www.viki.com${best.row.u.w}` };
+      const matchedPath = best.row.u?.w;
+      if (!matchedPath) return null;
+      return { title: best.row.tt || best.row.tf || q, url: `https://www.viki.com${matchedPath}` };
     } catch {
       return null;
     } finally {

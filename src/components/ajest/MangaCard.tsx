@@ -29,6 +29,7 @@ function CoverImage({ src, alt, className }: { src?: string; alt: string; classN
       src={src}
       alt={alt}
       loading="lazy"
+      decoding="async"
       className={`h-full w-full object-cover ${className || ''}`}
       draggable={false}
       referrerPolicy="no-referrer"

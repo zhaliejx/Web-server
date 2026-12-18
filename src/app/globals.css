@@ -148,6 +148,49 @@
   --aj-acc-hi2: #f8fafc;
 }
 
+[data-aj-theme='ice'] {
+  --aj-acc: #67e8f9;
+  --aj-acc-rgb: 103, 232, 249;
+  --aj-acc-hi: #cffafe;
+  --aj-acc-hi-rgb: 207, 250, 254;
+  --aj-acc-hi2: #a5f3fc;
+}
+[data-aj-theme='teal'] {
+  --aj-acc: #14b8a6;
+  --aj-acc-rgb: 20, 184, 166;
+  --aj-acc-hi: #99f6e4;
+  --aj-acc-hi-rgb: 153, 246, 228;
+  --aj-acc-hi2: #2dd4bf;
+}
+[data-aj-theme='indigo'] {
+  --aj-acc: #818cf8;
+  --aj-acc-rgb: 129, 140, 248;
+  --aj-acc-hi: #c7d2fe;
+  --aj-acc-hi-rgb: 199, 210, 254;
+  --aj-acc-hi2: #a5b4fc;
+}
+[data-aj-theme='sakura'] {
+  --aj-acc: #fb7185;
+  --aj-acc-rgb: 251, 113, 133;
+  --aj-acc-hi: #fecdd3;
+  --aj-acc-hi-rgb: 254, 205, 211;
+  --aj-acc-hi2: #fda4af;
+}
+[data-aj-theme='forest'] {
+  --aj-acc: #84cc16;
+  --aj-acc-rgb: 132, 204, 22;
+  --aj-acc-hi: #d9f99d;
+  --aj-acc-hi-rgb: 217, 249, 157;
+  --aj-acc-hi2: #a3e635;
+}
+[data-aj-theme='neon'] {
+  --aj-acc: #a3e635;
+  --aj-acc-rgb: 163, 230, 53;
+  --aj-acc-hi: #ecfccb;
+  --aj-acc-hi-rgb: 236, 252, 203;
+  --aj-acc-hi2: #bef264;
+}
+
 html,
 body {
   background: var(--background);
@@ -245,8 +288,8 @@ body {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 .aj-card-hover:hover {
-  transform: translateY(-5px) scale(1.025);
-  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.55);
   z-index: 5;
 }
 
@@ -283,4 +326,19 @@ body {
 .aj-lite .aj-card-hover:hover {
   transform: none;
   box-shadow: none;
+}
+
+/* Keep rendering inexpensive and honor the viewer's motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.aj-content-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }

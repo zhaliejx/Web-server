@@ -25,6 +25,12 @@ export const THEMES: Theme[] = [
   { id: 'rose', name: 'Rose', acc: '#f43f5e', hi: '#fda4af' },
   { id: 'gold', name: 'Gold', acc: '#d9a406', hi: '#f3d060' },
   { id: 'platinum', name: 'Platinum', acc: '#e2e8f0', hi: '#ffffff' },
+  { id: 'ice', name: 'Ice', acc: '#67e8f9', hi: '#cffafe' },
+  { id: 'teal', name: 'Teal', acc: '#14b8a6', hi: '#99f6e4' },
+  { id: 'indigo', name: 'Indigo', acc: '#818cf8', hi: '#c7d2fe' },
+  { id: 'sakura', name: 'Sakura', acc: '#fb7185', hi: '#fecdd3' },
+  { id: 'forest', name: 'Forest', acc: '#84cc16', hi: '#d9f99d' },
+  { id: 'neon', name: 'Neon', acc: '#a3e635', hi: '#ecfccb' },
 ];
 
 export const DEFAULT_THEME = ''; // '' → Ember (CSS :root default)

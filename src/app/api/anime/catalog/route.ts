@@ -99,7 +99,7 @@ export async function GET() {
         return { tier: 'kitsu', sections: await kitsuFallbackHome() };
       }
     });
-    return NextResponse.json({ ok: true, tier: data.tier, sections: data.sections });
+    return NextResponse.json({ ok: true, tier: data.tier, sections: data.sections }, { headers: { 'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600' } });
   } catch (e) {
     return NextResponse.json(
       { ok: false, error: e instanceof Error ? e.message : 'catalog failed', sections: {} },

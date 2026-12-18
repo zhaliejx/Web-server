@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { DramaItem } from '@/lib/ajest/types';
 import { fetchDramaExplore } from '@/lib/ajest/client';
 import { AnimeCard } from './AnimeCard';
-import { dramaAsCard } from './DramaHome';
+import { dramaAsCard } from '@/lib/ajest/drama-card';
 import { IconFilter, IconChevronLeft, IconChevronRight, IconClose, IconLoader, IconFlame } from './icons';
 
 export interface DramaExplorePreset {

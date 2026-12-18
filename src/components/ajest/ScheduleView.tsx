@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { AnimeCard as AnimeCardType } from '@/lib/ajest/types';
 import { fetchSchedule, fmtCountdown, fmtTime } from '@/lib/ajest/client';
 import { IconSatellite, IconLoader, IconAlert, IconRefresh, IconClock } from './icons';
@@ -32,7 +32,7 @@ export function ScheduleView({ onOpen }: { onOpen: (a: AnimeCardType) => void })
   const [now, setNow] = useState(Date.now());
   const [dayFilter, setDayFilter] = useState<number>(new Date().getDay());
 
-  const load = () => {
+  const load = useCallback(() => {
     setLoading(true);
     setError(null);
     fetchSchedule()
@@ -42,13 +42,18 @@ export function ScheduleView({ onOpen }: { onOpen: (a: AnimeCardType) => void })
       })
       .catch((e) => setError(e instanceof Error ? e.message : 'Network error'))
       .finally(() => setLoading(false));
-  };
+  }, []);
 
   useEffect(() => {
-    load();
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
+    // Kick off the initial fetch after the first commit; refresh clicks still
+    // call load immediately from the user's interaction.
+    const initialLoad = window.setTimeout(load, 0);
+    const t = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => {
+      window.clearTimeout(initialLoad);
+      window.clearInterval(t);
+    };
+  }, [load]);
 
   // Group by weekday (local timezone)
   const byDay = useMemo(() => {

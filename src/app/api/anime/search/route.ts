@@ -79,7 +79,7 @@ export async function GET(req: Request) {
 
       return { tier: 'none', results: [] };
     });
-    return NextResponse.json(results, { headers: { 'Cache-Control': 'no-store' } });
+    return NextResponse.json(results, { headers: { 'Cache-Control': 'public, max-age=30, s-maxage=120, stale-while-revalidate=300' } });
   } catch (e) {
     return NextResponse.json(
       { tier: 'error', results: [], error: e instanceof Error ? e.message : 'search failed' },
