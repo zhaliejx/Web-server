@@ -1,8 +1,5 @@
 name: quality
 on:
-  push:
-    branches:
-      - "rewrite/**"
   pull_request:
     branches:
       - master
